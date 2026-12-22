@@ -1,0 +1,17 @@
+id: 50803870685-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-21T12:47:18Z'
+ended_at: '2026-12-21T12:48:28Z'
+commit: 30419e643a22890d2cbf701a80236a3379a6fbe7
+work_list: sha256:ebfa1fd3187cc9d8e5debed8890746a17be2da4ed129a8c62774ce12746b6bd4
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.77.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 1
+outcome: agent_failed
+url: https://github.com/lmodel/void/actions/runs/50803870685/attempts/1
