@@ -195,7 +195,7 @@ def test_the_editors_state_a_licence(watch, tmp_path):
             urllib.error.HTTPError("https://x", 403, "Forbidden", None, None),
             "`HTTP Error 403",
         ),
-        (urllib.error.URLError("Connection refused"), "`<urlopen error"),
+        (urllib.error.URLError(OSError("Connection refused")), "`<urlopen error"),
         (http.client.IncompleteRead(b"<html>"), "`IncompleteRead"),
         (EOFError("cut"), "`cut`"),
         (LookupError("unknown encoding: x-bogus"), "`unknown encoding"),
@@ -212,7 +212,7 @@ def test_a_check_that_could_not_finish(watch, tmp_path, failure, shown):
     answers[watch.LATEST] = failure
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == (2 if watch._unanswered(failure) else 1)
     assert f"**The edition check could not finish: {shown}" in text
     assert "states no licence, as pinned" in text
 
@@ -385,3 +385,24 @@ def test_a_refused_redirect_could_not_finish(watch, tmp_path):
         "**The edition check could not finish: `a redirect leads off the expected "
         "hosts, to https://example.org/@someone`.**" in text
     )
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
