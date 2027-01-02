@@ -16,13 +16,13 @@ sources:
     title: the License section
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T02:50:31Z"
+  at: "2027-01-02T12:36:21Z"
 status: draft
 ---
 
 # Licence and attribution
 
-The schema and the code are under the Apache License 2.0, and the knowledge bundle in `.lokf/knowledge/` is under CC BY 4.0, as its `index.md` declares.[^readme.md]
+The schema and the code are under the Apache License 2.0, and the knowledge bundle in `.lokf/knowledge/` is under CC BY 4.0, as README's License section states.[^readme.md]
 
 NOTICE says what the repository takes from VoID. The Note is under the W3C Document License, which allows a changed version only in software and its documentation. The vocabulary file and the editors' repository state no licence. So the repository copies no definition, comment, label or example from either. The schema names each term by its IRI and describes it in this project's own words. The term lists hold IRIs and the facts the file states about them.[^notice] The schema names the other vocabularies (the DCMI Metadata Terms, FOAF, RDF Schema, the SPARQL Service Description and DCAT) by IRI only.
 
