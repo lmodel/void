@@ -17,13 +17,13 @@ sources:
     title: the VoID section
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T15:05:26Z"
+  at: "2027-01-02T12:36:21Z"
 status: draft
 ---
 
 # VoID's vocabulary file
 
-The editors' repository, cygri/void, keeps a copy of VoID's RDF Schema file as `rdfs/void.ttl`. The namespace document at `http://rdfs.org/ns/void` redirects to `http://vocab.deri.ie/void`, which no longer answers, so the schema reads the file from that repository.[^watch] `tests/upstream/void-terms.tsv` was read from it at commit `5b2ca68b7897`, git object `9a7ca133acf8`, whose `dcterms:modified` is 2011-03-06.[^terms]
+The editors' repository, cygri/void, keeps a copy of VoID's RDF Schema file as `rdfs/void.ttl`. The namespace document at `http://rdfs.org/ns/void` redirects to a host that no longer answers, so the schema reads the file from the editors' repository instead.[^watch] `tests/upstream/void-terms.tsv` was read from it at commit `5b2ca68b7897`, git object `9a7ca133acf8`, whose `dcterms:modified` is 2011-03-06.[^terms]
 
 The file and the repository state no licence, so this repository keeps a list of the file's terms and facts and none of its text.[^notice] The upstream watch reports when the file changes on the editors' default branch, a file is added beside it, or the repository states a licence.[^watch]
 

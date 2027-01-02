@@ -1,5 +1,23 @@
 # Change Log
 
+## 2027-01-02
+
+* **Changed**: the librarian's schedule is a daily cron at 05:17 UTC gated to one weekday per repository, not a weekly Monday run, and the workflow now has six jobs (earlier, refresh, apply, publish, record, keep); the skill installs from the pin in `.lokf/pyproject.toml`, not a `TRUST_LADDER_SKILLS_REF` variable, which the current file no longer names.
+* **Changed**: the registrar's schedule reads 06:17 UTC, and its `validate` job also checks the run records, as `.github/workflows/knowledge-registrar.yaml` now has it.
+* **Changed**: the knowledge release also writes an evidence table and, once `KNOWLEDGE_M365_ENABLED` is true, a Copilot skill zip, with a provenance attestation file beside them, as `.github/workflows/knowledge-release.yaml`'s `pack` job now has it.
+* **Changed**: the sync workflow runs daily, not weekly; its cron line (`10 4 * * *`) and header comment both say each day.
+* **Changed**: dropped the Influences claim and retitled the concept Scope and mappings; README.md no longer has an Influences section, and no source names an lmodel/slsa influence.
+* **Changed**: added the `tests/test_schema_rules.py` shared-name check and the open `lokf #169` request for a `--beside` option, which README's KTL section names.
+* **Changed**: added the example-file naming convention and the invalid example's `# Fails at:` first line, as CONTRIBUTING.md's checklist now states them.
+* **Changed**: the baseline tag carries no signing requirement, and CONTRIBUTING.md's own wording for the knowledge release's assets is the schema copy and the bundle, not a named Copilot skill zip; both now match CONTRIBUTING.md's Releasing section.
+* **Changed**: attributed the CC BY 4.0 claim to README's License section, which states it; README does not attribute it to `index.md`.
+* **Changed**: the knowledge release attaches two assets, not three - SECURITY.md names no Copilot skill zip among them - and the surface table now names `scorecard.yml`, `codeql.yml`, `knowledge-release.yaml` itself and the bundle's read-as-content row, matching SECURITY.md's current table.
+* **Changed**: dropped the specific redirect target; `scripts/check_upstream_release.py`'s docstring names only 'a host that no longer answers', and `http://vocab.deri.ie/void` appears elsewhere, in `scripts/extract_void_terms.py`, as an RDF subject for a date lookup, not as a stated redirect target.
+* **Changed**: added the release pages under `changelog/` and the figures under `assets/`, and named the schema pages' second address at `elements/<Name>/`, as `website/README.md`'s table now has them.
+* **Changed**: `.github/workflows/` now holds eleven files, not nine; added `workflows/codeql` and `workflows/scorecard` as concepts so the count matches.
+* **Added**: CodeQL (codeql.yml), a workflow in `.github/workflows/` with no concept until now.
+* **Added**: Scorecard (scorecard.yml), a workflow in `.github/workflows/` with no concept until now.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

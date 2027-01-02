@@ -14,7 +14,7 @@ sources:
     title: the site's address, title and redirects
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:10:46Z"
+  at: "2027-01-02T12:36:21Z"
 status: draft
 ---
 
@@ -24,8 +24,9 @@ status: draft
 
 - the README as its home page;
 - each page under `docs/` as a page under `docs/`;
-- each schema page that `gen-doc` writes as a page under `schema/`;
-- each concept as a page under `knowledge/`, beside the four files `lokf export` writes.[^website-readme]
+- each schema page `gen-doc` writes, under the Schema part and again at `elements/<Name>/`;
+- each concept as a page under `knowledge/`, beside the four files `lokf export` writes;
+- each release as a page under `changelog/`, and each figure under `.assets/` as one under `assets/`.[^website-readme]
 
 `website/scripts/build.sh` builds it into `website/dist/` with Hugo and Pagefind, then checks every link between its pages. It needs bash, git and uv.[^website-readme]
 
